@@ -14,7 +14,7 @@ size = 9
 padding.x = 14
 padding.y = 14
 decorations = "None"
-opacity = 0.85
+opacity = 1.0
 
 [colors.primary]
 background = "#1e1e2e"
@@ -44,5 +44,5 @@ white = "#a6adc8"
 bindings = [
   { key = "Insert", mods = "Shift", action = "Paste" },
   { key = "Insert", mods = "Control", action = "Copy" },
-  { key = "Return", mods = "Shift", chars = "\r" }
+  { key = "Return", mods = "Shift", chars = "\u001B\r" }
 ]

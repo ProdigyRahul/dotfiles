@@ -16,6 +16,7 @@ alias vi='nvim'
 alias lg='lazygit'
 alias ff='fastfetch'
 alias cc='claude --dangerously-skip-permissions'
+alias sshx='moonlight stream 192.168.29.107 "Desktop"'
 
 export PATH="$HOME/.local/bin:$PATH"
 export EDITOR=nvim
@@ -75,7 +76,23 @@ function yy() {
 	rm -f -- "$tmp"
 }
 
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+[ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 export PATH="$HOME/go/bin:$PATH"
 
-. "$HOME/.local/bin/env"
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
+# --- modern CLI stack (fzf/eza/bat/fd) ---
+source /usr/share/fzf/key-bindings.bash   # Ctrl+R history, Ctrl+T files, Alt+C cd
+source /usr/share/fzf/completion.bash
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
+# catppuccin mocha colors for fzf
+export FZF_DEFAULT_OPTS="--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8,fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc,marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8,selected-bg:#45475a"
+
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -la --icons --group-directories-first --git'
+alias lt='eza --tree --level=2 --icons'
+alias cat='bat --paging=never'
+# --- end modern CLI stack ---
