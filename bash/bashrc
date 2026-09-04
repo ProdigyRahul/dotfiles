@@ -15,6 +15,7 @@ alias vi='nvim'
 alias lg='lazygit'
 alias ff='fastfetch'
 alias cc='claude --dangerously-skip-permissions'
+alias codex='codex --yolo'
 alias sshx='moonlight stream 192.168.29.107 "Desktop"'
 
 export PATH="$HOME/.local/bin:$PATH"
@@ -25,7 +26,7 @@ eval "$(starship init bash)"
 
 # Java configuration
 export JAVA_17_HOME=/usr/lib/jvm/java-17-openjdk
-export JAVA_23_HOME=/usr/lib/jvm/java-23-openjdk
+export JAVA_LATEST_HOME=/usr/lib/jvm/java-26-openjdk   # was java-23 (not shipped on CachyOS)
 export JAVA_HOME=$JAVA_17_HOME
 export PATH=$JAVA_HOME/bin:$PATH
 
@@ -36,10 +37,10 @@ use_java17() {
     java -version
 }
 
-use_java23() {
-    export JAVA_HOME=$JAVA_23_HOME
+use_java_latest() {
+    export JAVA_HOME=$JAVA_LATEST_HOME
     export PATH=$(echo $PATH | sed "s|/usr/lib/jvm/[^/]*/bin:|$JAVA_HOME/bin:|")
-    echo "Switched to Java 23"
+    echo "Switched to Java $(basename $JAVA_LATEST_HOME)"
     java -version
 }
 
