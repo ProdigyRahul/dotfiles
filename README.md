@@ -46,3 +46,26 @@ To pull the latest Neovim config later:
 ```bash
 git submodule update --remote nvim
 ```
+
+## Notes
+
+### tmux
+
+- Windows and panes start at 1, and windows renumber when one closes
+- `prefix |` / `prefix -` split in the current directory
+- `prefix h/j/k/l` move between panes, vim style
+- vi copy mode: `v` to select, `y` to yank
+- `prefix r` reloads the config
+- Catppuccin Mocha status bar
+
+### bash
+
+- `vim` / `vi` open Neovim, `lg` opens Lazygit, `ff` runs fastfetch
+- `EDITOR` and `VISUAL` are set to `nvim`
+- Java 17 is the default `JAVA_HOME`, with a helper to switch to the latest JDK
+- PATH entries for the Android SDK, pnpm, Go, and nvm
+
+### Hyprland
+
+Built on [Omarchy](https://omarchy.org). `hypr/bindings.conf` holds the app launchers
+(`SUPER + RETURN` terminal, `SUPER + ALT + RETURN` attaches to a `Work` tmux session).
