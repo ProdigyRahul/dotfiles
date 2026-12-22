@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "rahul.dock",
+  "name": "My Dock",
+  "version": "1.0.0",
+  "author": "Omarchy",
+  "description": "App dock with dots under running apps",
+  "kinds": [
+    "service",
+    "menu"
+  ],
+  "entryPoints": {
+    "service": "Dock.qml",
+    "menu": "AppsMenu.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.dock"
+  }
+}

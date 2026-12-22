@@ -1,0 +1,155 @@
+{
+  "bar": {
+    "background": "none",
+    "layout": {
+      "center": [
+        {
+          "format": "dddd HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "cities": [
+            {
+              "name": "Kolkata",
+              "zone": "Asia/Kolkata"
+            },
+            {
+              "name": "Winnipeg",
+              "zone": "America/Winnipeg"
+            },
+            {
+              "lat": 51.5,
+              "lon": 10.5,
+              "name": "Germany",
+              "region": "DE",
+              "zone": "Europe/Berlin"
+            },
+            {
+              "name": "Pacific",
+              "zone": "US/Pacific"
+            }
+          ],
+          "hour24": false,
+          "id": "omarchy.elsewhen",
+          "units": "C"
+        },
+        {
+          "id": "omarchy.weather"
+        },
+        {
+          "id": "omarchy.system-update"
+        }
+      ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "rahul.workspaces"
+        }
+      ],
+      "right": [
+        {
+          "id": "rahul.sysstats"
+        },
+        {
+          "id": "superwhisper.panel"
+        },
+        {
+          "hidden": [],
+          "id": "rahul.tray",
+          "pinned": [
+            "chrome_status_icon_1"
+          ]
+        },
+        {
+          "id": "omarchy.tailscale"
+        },
+        {
+          "id": "omarchy.camera"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.mv7plus"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.monitor"
+        },
+        {
+          "id": "omarchy.power"
+        }
+      ],
+      "tray": []
+    },
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "rahul.dock"
+  ],
+  "disabledPlugins": [
+    "omarchy.dock"
+  ],
+  "dock": {
+    "background": "auto",
+    "pinned": [
+      "folio",
+      "omarchy-browser",
+      "omarchy-terminal",
+      "omarchy-agent",
+      "omacalc",
+      "omawrite",
+      "cliamp",
+      "blender",
+      "chatgpt",
+      "Discord",
+      "com.mitchellh.ghostty",
+      "gimp",
+      "google-chrome",
+      "Herdr",
+      "Netflix",
+      "com.obsproject.Studio",
+      "omarchy-agent-opencode",
+      "omacut",
+      "slack",
+      "spotify",
+      "com.microsoft.VSCode",
+      "WhatsApp",
+      "dev.zed.Zed",
+      "Zoom"
+    ],
+    "position": "bottom"
+  },
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
+  },
+  "plugins": [
+    {
+      "id": "rahul.dock"
+    }
+  ],
+  "version": 1
+}
