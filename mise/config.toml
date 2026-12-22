@@ -1,0 +1,5 @@
+[tools]
+bun = "latest"
+java = "17"
+node = "latest"
+pnpm = "latest"

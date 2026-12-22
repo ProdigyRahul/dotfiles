@@ -1,98 +1,29 @@
-#
-# ~/.bashrc
-#
+# Omarchy environment (OMARCHY_PATH + PATH), needed even for non-interactive shells
+[[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
 
-# If not running interactively, don't do anything
+# If not running interactively, don't do anything else (leave this above the rc source)
 [[ $- != *i* ]] && return
 
-alias ls='ls --color=auto'
-alias grep='grep --color=auto'
-alias ll='ls -la'
-alias la='ls -A'
-alias l='ls -CF'
-alias vim='nvim'
-alias vi='nvim'
-alias lg='lazygit'
-alias ff='fastfetch'
-alias cc='claude --dangerously-skip-permissions'
-alias codex='codex --yolo'
-alias sshx='moonlight stream 192.168.29.107 "Desktop"'
+# All the default Omarchy aliases and functions
+# (don't mess with these directly, just overwrite them here!)
+source "$OMARCHY_PATH/default/bash/rc"
 
-export PATH="$HOME/.local/bin:$PATH"
-export EDITOR=nvim
-export VISUAL=nvim
+# Add your own exports, aliases, and functions here.
+#
+# Make an alias for invoking commands you use constantly
+# alias p='python'
 
-eval "$(starship init bash)"
-
-# Java configuration
-export JAVA_17_HOME=/usr/lib/jvm/java-17-openjdk
-export JAVA_LATEST_HOME=/usr/lib/jvm/java-26-openjdk   # was java-23 (not shipped on CachyOS)
-export JAVA_HOME=$JAVA_17_HOME
-export PATH=$JAVA_HOME/bin:$PATH
-
-use_java17() {
-    export JAVA_HOME=$JAVA_17_HOME
-    export PATH=$(echo $PATH | sed "s|/usr/lib/jvm/[^/]*/bin:|$JAVA_HOME/bin:|")
-    echo "Switched to Java 17"
-    java -version
-}
-
-use_java_latest() {
-    export JAVA_HOME=$JAVA_LATEST_HOME
-    export PATH=$(echo $PATH | sed "s|/usr/lib/jvm/[^/]*/bin:|$JAVA_HOME/bin:|")
-    echo "Switched to Java $(basename $JAVA_LATEST_HOME)"
-    java -version
-}
+# Java, Node, pnpm and bun are managed by mise (~/.config/mise/config.toml).
+# Global default: Java 17. mise sets JAVA_HOME and PATH itself.
+# Pin a version for one project with:  mise use java@21   (run inside the project)
+# Switch for this shell only:
+use_java17() { mise shell java@17 && java -version; }
+use_java_latest() { mise install -q java@latest && mise shell java@latest && java -version; }
 
 # Android SDK configuration
 export ANDROID_HOME=$HOME/Android/Sdk
 export PATH=$PATH:$ANDROID_HOME/emulator
 export PATH=$PATH:$ANDROID_HOME/platform-tools
 
-# NVM configuration
-export NVM_DIR="$HOME/.nvm"
-[ -s "/usr/share/nvm/init-nvm.sh" ] && \. "/usr/share/nvm/init-nvm.sh"
-
-# pnpm
-export PNPM_HOME="/home/rahul/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
-
-# opencode
-export PATH=/home/rahul/.opencode/bin:$PATH
-
-eval "$(zoxide init bash)"
-
-# yazi: cd to last dir on quit
-function yy() {
-	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-	yazi "$@" --cwd-file="$tmp"
-	if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-		builtin cd -- "$cwd"
-	fi
-	rm -f -- "$tmp"
-}
-
-[ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
-export PATH="$HOME/go/bin:$PATH"
-
-[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
-
-# --- modern CLI stack (fzf/eza/bat/fd) ---
-source /usr/share/fzf/key-bindings.bash   # Ctrl+R history, Ctrl+T files, Alt+C cd
-source /usr/share/fzf/completion.bash
-export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
-export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
-# catppuccin mocha colors for fzf
-export FZF_DEFAULT_OPTS="--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8,fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc,marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8,selected-bg:#45475a"
-
-alias ls='eza --icons --group-directories-first'
-alias ll='eza -la --icons --group-directories-first --git'
-alias lt='eza --tree --level=2 --icons'
-alias cat='bat --paging=never'
-# --- end modern CLI stack ---
+# cc launches Claude Code without permission prompts (shadows the C compiler /usr/bin/cc in interactive shells)
+alias cc='claude --dangerously-skip-permissions'

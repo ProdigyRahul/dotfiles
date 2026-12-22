@@ -1,0 +1,19 @@
+{
+  "title": "System",
+  "tooltip": "Click for details · Right-click opens btop",
+  "cpu": "CPU",
+  "memory": "Memory",
+  "gpu": "GPU",
+  "network": "Network",
+  "usage": "Usage",
+  "temperature": "Temperature",
+  "used": "Used",
+  "swap": "Swap",
+  "vram": "VRAM",
+  "interface": "Interface",
+  "download": "Download",
+  "upload": "Upload",
+  "unavailable": "—",
+  "openBtop": "Open btop",
+  "usedOf": "%1 of %2"
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "rahul.sysstats",
+  "name": "System stats",
+  "version": "1.0.0",
+  "author": "rahul",
+  "description": "CPU, memory, GPU and network speed in the bar, with details on click",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "System stats",
+    "description": "CPU, memory, GPU and network speed, refreshed every 2 seconds",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
